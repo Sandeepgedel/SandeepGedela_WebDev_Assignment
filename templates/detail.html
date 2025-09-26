@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <a href="/">Back to home</a>
+    <h1>{{ post.title }}</h1>
+    <p><small>{{ post.publish_date }}</small></p>
+    {% if post.image %}
+        <div>
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width:400px;" />
+        </div>
+    {% endif %}
+    <div>
+        {{ post.content|linebreaks }}
+    </div>
+    <p>Tags:
+    {% for t in post.tag_list %}
+        <a href="/?tag={{ t }}">{{ t }}</a>{% if not forloop.last %}, {% endif %}
+    {% empty %}
+        No tags.
+    {% endfor %}
+    </p>
+</body>
+</html>

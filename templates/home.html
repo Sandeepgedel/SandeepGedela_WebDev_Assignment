@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Blog - Home</title>
+</head>
+<body>
+    <h1>Blog</h1>
+    <form method="get" action="">
+        <input type="text" name="q" placeholder="Search by title" value="{{ query }}" />
+        <input type="text" name="tag" placeholder="Filter by tag" value="{{ tag }}" />
+        <button type="submit">Search</button>
+    </form>
+
+    <ul>
+    {% for post in posts %}
+        <li>
+            <h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2>
+            <p>{{ post.short_description }}</p>
+            <small>{{ post.publish_date }}</small>
+            {% if post.tags %}
+                <p>Tags: 
+                {% for t in post.tag_list %}
+                    <a href="?tag={{ t }}">{{ t }}</a>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+                </p>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No posts found.</li>
+    {% endfor %}
+    </ul>
+
+</body>
+</html>
